@@ -1,164 +1,108 @@
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/layout/PageWrapper';
-import { useAnimatedCounter } from '../hooks/useAnimatedCounter';
-import { contentService } from '../services/contentService';
+import { Link } from 'react-router-dom';
 
-function CounterStat({ value, suffix, label, description }: { value: number; suffix: string; label: string; description: string }) {
-  const { count, ref } = useAnimatedCounter(value);
+function ImpactHero() {
   return (
-    <div ref={ref as React.RefObject<HTMLDivElement>} className="text-center p-8 border border-[#c3c6d0] bg-white">
-      <div className="text-5xl font-bold text-[#3c5e98] mb-2">{count.toLocaleString('en-IN')}{suffix}</div>
-      <div className="text-lg font-semibold text-[#00132c] mb-2">{label}</div>
-      <p className="text-sm text-[#43474e] leading-relaxed">{description}</p>
-    </div>
+    <section className="py-20 bg-[#00132c] text-white" aria-label="Impact hero">
+      <div className="container text-center">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <span className="text-[#f8bd2d] text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Measurable Change</span>
+          <h1 className="text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-tight">Transforming Lives Through Action</h1>
+          <p className="text-lg text-[#aac8f9] max-w-2xl mx-auto leading-relaxed">
+            Our efforts are focused on creating measurable and meaningful outcomes that improve lives and strengthen communities. Through skill development, entrepreneurship support, education, and community engagement initiatives, we strive to create sustainable opportunities for growth and self-reliance.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function ImpactAreas() {
+  const areas = [
+    { icon: 'school', title: 'Individuals Trained', desc: 'Providing industry-relevant skills and knowledge to empower individuals for better career opportunities.' },
+    { icon: 'diversity_3', title: 'Women Empowered', desc: 'Supporting women through entrepreneurship, skill development, and leadership initiatives.' },
+    { icon: 'person', title: 'Youth Supported', desc: 'Helping young people build employable skills, confidence, and career readiness.' },
+    { icon: 'groups', title: 'Communities Reached', desc: 'Extending our programs and services to communities across multiple states.' },
+    { icon: 'work', title: 'Employment Opportunities Created', desc: 'Connecting trained individuals with employment and self-employment opportunities.' },
+    { icon: 'handshake', title: 'CSR Projects Implemented', desc: 'Partnering with corporations to implement impactful social responsibility programs.' },
+    { icon: 'campaign', title: 'Awareness Programs Conducted', desc: 'Organizing awareness campaigns on education, health, and community welfare.' },
+  ];
+
+  return (
+    <section className="py-20 bg-[#f4f3f3]" aria-label="Impact areas">
+      <div className="container">
+        <div className="text-center mb-14">
+          <span className="text-xs font-bold text-[#3c5e98] uppercase tracking-[0.2em] mb-3 block">Where We Make A Difference</span>
+          <h2 className="text-3xl font-semibold text-[#1a1c1c] tracking-tight">Impact Areas</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {areas.map((area, i) => (
+            <motion.div
+              key={area.title}
+              className="bg-white border border-[#c3c6d0] p-8 hover:border-[#3c5e98] hover:shadow-sm transition-all group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+            >
+              <div className="w-12 h-12 bg-[#f4f3f3] flex items-center justify-center mb-5 group-hover:bg-[#00132c] transition-colors duration-300">
+                <span className="material-symbols-outlined text-[#3c5e98] group-hover:text-[#f8bd2d] transition-colors duration-300" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  {area.icon}
+                </span>
+              </div>
+              <h3 className="font-semibold text-[#00132c] mb-2 text-lg">{area.title}</h3>
+              <p className="text-sm text-[#43474e] leading-relaxed">{area.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Commitment() {
+  return (
+    <section className="py-20 bg-white" aria-label="Our commitment">
+      <div className="container">
+        <motion.div
+          className="bg-[#00132c] p-12 md:p-16 text-white text-center relative overflow-hidden"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="absolute right-0 bottom-0 opacity-[0.04] pointer-events-none select-none">
+            <span className="material-symbols-outlined text-[200px]">favorite</span>
+          </div>
+          <span className="material-symbols-outlined text-5xl text-[#f8bd2d] mb-6 block" style={{ fontVariationSettings: "'FILL' 1" }}>volunteer_activism</span>
+          <h2 className="text-3xl font-semibold mb-5 tracking-tight">Our Commitment</h2>
+          <p className="text-white/80 max-w-2xl mx-auto leading-relaxed text-lg mb-8">
+            We remain committed to creating positive change by helping individuals gain the skills, confidence, and opportunities they need to achieve long-term success.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/programs" className="bg-[#f8bd2d] text-[#00132c] px-8 py-3.5 rounded text-sm font-bold uppercase tracking-wider hover:bg-[#ffdea0] transition-colors">
+              Explore Programs
+            </Link>
+            <Link to="/donate" className="border border-white/40 text-white px-8 py-3.5 rounded text-sm font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">
+              Support Us
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }
 
 export default function Impact() {
-  const stats = contentService.getImpactStats();
-  const projects = contentService.getProjects();
-  const completedCount = projects.filter(p => p.status === 'completed').length;
-  const ongoingCount = projects.filter(p => p.status === 'ongoing').length;
-
   return (
     <PageWrapper
       title="Our Impact | Prayas Foundation"
-      description="Explore Prayas Foundation's measurable impact — 15,000+ beneficiaries, 250+ skill centers, 8,500 livelihoods created across 12 states of India."
+      description="Explore Prayas Foundation's impact — individuals trained, women empowered, communities reached, and employment opportunities created across India."
     >
-      {/* Hero */}
-      <section className="py-20 bg-[#00132c] text-white" aria-label="Impact hero">
-        <div className="container text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="text-[#f8bd2d] text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Measurable Change</span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-5 tracking-tight leading-tight">Our Institutional Impact</h1>
-            <p className="text-lg text-[#aac8f9] max-w-2xl mx-auto leading-relaxed">
-              We measure success in lives transformed, skills acquired, and communities empowered. Here's the data behind our mission.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Animated Stats */}
-      <section className="py-20 bg-[#f4f3f3]" aria-label="Impact statistics">
-        <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.1 }}
-              >
-                <CounterStat
-                  value={stat.numericValue}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                  description={stat.description}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Progress */}
-      <section className="py-20 bg-white" aria-label="Project progress overview">
-        <div className="container">
-          <div className="mb-14">
-            <h2 className="text-3xl font-semibold text-[#1a1c1c] tracking-tight mb-3">Active Initiatives</h2>
-            <p className="text-[#43474e]">Real-time progress of our ongoing programs and completed projects.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              { label: 'Ongoing Programs', value: ongoingCount, color: 'bg-[#3c5e98]', icon: 'trending_up' },
-              { label: 'Completed Projects', value: completedCount, color: 'bg-green-600', icon: 'check_circle' },
-              { label: 'States Covered', value: 12, color: 'bg-[#f8bd2d]', icon: 'map', textColor: 'text-[#261a00]' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.label}
-                className={`${item.color} p-8 text-white`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <span className={`material-symbols-outlined text-4xl mb-3 block ${item.textColor || 'text-white'}`}
-                  style={{ fontVariationSettings: "'FILL' 1" }}>
-                  {item.icon}
-                </span>
-                <div className={`text-5xl font-bold ${item.textColor || 'text-white'}`}>{item.value}</div>
-                <div className={`text-sm font-semibold mt-1 uppercase tracking-wider ${item.textColor || 'text-white/80'}`}>{item.label}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Progress bars */}
-          <div className="space-y-6">
-            {contentService.getProjects().filter(p => p.progress !== undefined).slice(0, 4).map((proj, i) => (
-              <motion.div
-                key={proj.id}
-                className="bg-[#f4f3f3] border border-[#c3c6d0] p-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-              >
-                <div className="flex justify-between items-start mb-3">
-                  <div>
-                    <h3 className="font-semibold text-[#00132c]">{proj.title}</h3>
-                    <p className="text-xs text-[#43474e] mt-0.5">{proj.location} · {proj.beneficiaries}</p>
-                  </div>
-                  <span className={`text-xs px-2 py-1 font-bold uppercase ${proj.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-[#d5e3ff] text-[#00132c]'}`}>
-                    {proj.status}
-                  </span>
-                </div>
-                <div className="w-full bg-[#e3e2e2] h-2">
-                  <motion.div
-                    className="h-2 bg-[#3c5e98]"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${proj.progress}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: i * 0.1, ease: 'easeOut' }}
-                  />
-                </div>
-                <div className="text-xs text-[#43474e] mt-1.5 text-right">{proj.progress}% complete</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SDG Goals alignment */}
-      <section className="py-20 bg-[#f4f3f3]" aria-label="SDG alignment">
-        <div className="container text-center">
-          <h2 className="text-3xl font-semibold text-[#1a1c1c] mb-3 tracking-tight">Aligned with National & Global Goals</h2>
-          <p className="text-[#43474e] mb-12 max-w-xl mx-auto">Our programs directly contribute to India's Skill India Mission and the UN Sustainable Development Goals.</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { icon: 'school', label: 'SDG 4: Quality Education', color: 'text-blue-600' },
-              { icon: 'work', label: 'SDG 8: Decent Work & Growth', color: 'text-red-500' },
-              { icon: 'reduce_capacity', label: 'SDG 10: Reduced Inequalities', color: 'text-pink-500' },
-              { icon: 'handshake', label: 'SDG 17: Partnerships', color: 'text-[#3c5e98]' },
-            ].map((sdg, i) => (
-              <motion.div
-                key={sdg.label}
-                className="bg-white border border-[#c3c6d0] p-6 text-center hover:border-[#3c5e98] transition-colors"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <span className={`material-symbols-outlined text-4xl ${sdg.color} mb-3 block`}
-                  style={{ fontVariationSettings: "'FILL' 1" }}>
-                  {sdg.icon}
-                </span>
-                <p className="text-sm font-semibold text-[#00132c] leading-tight">{sdg.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ImpactHero />
+      <ImpactAreas />
+      <Commitment />
     </PageWrapper>
   );
 }

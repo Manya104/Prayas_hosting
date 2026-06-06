@@ -8,13 +8,10 @@ export default function HeroSection() {
       id="hero"
       aria-label="Hero section"
     >
-      {/* Background decorative blobs */}
       <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#3c5e98]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 -left-20 w-72 h-72 bg-[#f8bd2d]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-        {/* Text Content */}
         <motion.div
           className="order-2 lg:order-1"
           initial={{ opacity: 0, y: 30 }}
@@ -29,8 +26,11 @@ export default function HeroSection() {
             <span className="text-[#3c5e98]">Building Skills.</span>{' '}
             Transforming Lives.
           </h1>
-          <p className="text-lg text-[#43474e] leading-relaxed mb-10 max-w-lg">
-            Bridging the gap between opportunity and aspiration for youth, women, and underserved communities across 12 states of India.
+          <p className="text-lg text-[#43474e] leading-relaxed mb-5 max-w-lg">
+            Prayas Foundation is a social development organization dedicated to empowering individuals and communities through skill development, vocational education, entrepreneurship promotion, and livelihood generation initiatives across India.
+          </p>
+          <p className="text-sm text-[#43474e] leading-relaxed mb-10 max-w-lg">
+            We believe that sustainable progress begins when people are equipped with the right skills, opportunities, and support systems. Through partnerships with government agencies, industries, educational institutions, and CSR organizations, we work to create pathways that lead to employment, self-reliance, and inclusive growth.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
@@ -46,23 +46,8 @@ export default function HeroSection() {
               View Programs
             </Link>
           </div>
-
-          {/* Quick stats row */}
-          <div className="flex flex-wrap gap-8 mt-12 pt-10 border-t border-[#c3c6d0]">
-            {[
-              { value: '15,000+', label: 'Beneficiaries' },
-              { value: '250+', label: 'Skill Centers' },
-              { value: '12', label: 'States' },
-            ].map(({ value, label }) => (
-              <div key={label}>
-                <div className="text-2xl font-bold text-[#3c5e98]">{value}</div>
-                <div className="text-xs text-[#43474e] uppercase tracking-wider mt-0.5">{label}</div>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Hero Image */}
         <motion.div
           className="relative order-1 lg:order-2"
           initial={{ opacity: 0, scale: 0.97 }}
@@ -71,18 +56,16 @@ export default function HeroSection() {
         >
           <div className="aspect-[4/3] rounded-sm overflow-hidden border border-[#c3c6d0] bg-[#e3e2e2] relative">
             <img
-              src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&q=80"
-              alt="Prayas Foundation skill development training session with youth"
+              src="/homepage.jpeg"
+              alt="Prayas Foundation skill development training session"
               className="w-full h-full object-cover"
               loading="eager"
             />
-            {/* Overlay card */}
-            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm border border-[#c3c6d0] p-4 max-w-[200px]">
-              <div className="text-2xl font-bold text-[#3c5e98] leading-none">8,500</div>
-              <div className="text-xs text-[#43474e] mt-1">Livelihoods created this year</div>
+            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm border border-[#c3c6d0] p-4 max-w-[220px]">
+              <div className="text-xs text-[#3c5e98] font-bold uppercase tracking-wider">Our Commitment</div>
+              <div className="text-sm text-[#43474e] mt-1">Creating meaningful and lasting impact across India</div>
             </div>
           </div>
-          {/* Decorative gold accent */}
           <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-[#f8bd2d]/20 border-2 border-[#f8bd2d]/40 -z-10" />
         </motion.div>
       </div>

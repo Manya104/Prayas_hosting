@@ -6,24 +6,24 @@ import { contentService } from '../services/contentService';
 export default function Projects() {
   const projects = contentService.getProjects();
   const [filter, setFilter] = useState<string>('all');
-  const categories = ['all', 'Government', 'Women Empowerment', 'Vocational', 'CSR', 'Environment'];
+  const categories = ['all', 'Government', 'Skill Development', 'Women Empowerment', 'CSR', 'Community'];
   const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
 
   return (
     <PageWrapper
       title="Projects | Prayas Foundation"
-      description="Explore Prayas Foundation's ongoing and completed development projects across India — from government skill programs to CSR initiatives."
+      description="Explore Prayas Foundation's ongoing and completed skill development, government, CSR, and community empowerment projects across India."
     >
       {/* Hero */}
       <section className="py-20 bg-[#f4f3f3]" aria-label="Projects hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="text-xs font-bold text-[#3c5e98] uppercase tracking-[0.2em] mb-4 block">What We Build</span>
+            <span className="text-xs font-bold text-[#3c5e98] uppercase tracking-[0.2em] mb-4 block">Our Projects</span>
             <h1 className="text-4xl md:text-5xl font-bold text-[#00132c] leading-tight mb-5 tracking-tight max-w-2xl">
               Projects Driving Community Change
             </h1>
             <p className="text-lg text-[#43474e] max-w-xl leading-relaxed">
-              From rural literacy drives to industrial upskilling — every project is designed with precision, accountability, and long-term impact in mind.
+              From skill development drives to entrepreneurship support — every project is designed with precision, accountability, and long-term impact in mind.
             </p>
           </motion.div>
         </div>
@@ -32,7 +32,6 @@ export default function Projects() {
       {/* Filter + Grid */}
       <section className="py-16 bg-white" aria-label="Projects list">
         <div className="container">
-          {/* Filters */}
           <div className="flex flex-wrap gap-3 mb-12">
             {categories.map(cat => (
               <button
@@ -49,7 +48,6 @@ export default function Projects() {
             ))}
           </div>
 
-          {/* Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((proj, i) => (
               <motion.div

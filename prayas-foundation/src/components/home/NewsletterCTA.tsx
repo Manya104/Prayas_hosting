@@ -20,7 +20,7 @@ export default function NewsletterCTA() {
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-          {/* Donate CTA */}
+          {/* Support CTA */}
           <motion.div
             className="bg-[#00132c] text-white p-10 md:p-14 relative overflow-hidden"
             initial={{ opacity: 0, x: -24 }}
@@ -32,18 +32,18 @@ export default function NewsletterCTA() {
               <span className="material-symbols-outlined text-[160px]">volunteer_activism</span>
             </div>
             <div className="relative z-10 max-w-sm">
-              <span className="text-[#f8bd2d] text-xs font-bold uppercase tracking-[0.2em]">Make a Difference</span>
+              <span className="text-[#f8bd2d] text-xs font-bold uppercase tracking-[0.2em]">Support Our Mission</span>
               <h2 className="text-2xl md:text-3xl font-bold mt-3 mb-4 leading-tight">
-                Every rupee transforms a life.
+                Your support transforms lives.
               </h2>
               <p className="text-white/75 text-sm leading-relaxed mb-8">
-                Your donation directly funds skill training, education programs, and community support for India's underserved communities.
+                Your contribution can help provide education, skill development, mentorship, and livelihood opportunities to individuals who need them most.
               </p>
               <Link
                 to="/donate"
                 className="inline-flex items-center gap-2 bg-[#f8bd2d] text-[#00132c] px-7 py-3.5 rounded text-sm font-bold uppercase tracking-wider hover:bg-[#ffdea0] transition-colors"
               >
-                Donate Now
+                Support Us
                 <span className="material-symbols-outlined text-lg">arrow_forward</span>
               </Link>
             </div>
@@ -63,10 +63,10 @@ export default function NewsletterCTA() {
             <div className="relative z-10 max-w-sm">
               <span className="text-[#3c5e98] text-xs font-bold uppercase tracking-[0.2em]">Stay Informed</span>
               <h2 className="text-2xl md:text-3xl font-bold text-[#00132c] mt-3 mb-4 leading-tight">
-                Community updates in your inbox.
+                Updates in your inbox.
               </h2>
               <p className="text-[#43474e] text-sm leading-relaxed mb-8">
-                Join our mailing list for impact stories, new skill centers, and opportunities to partner with Prayas Foundation.
+                Stay informed about our recent activities, project launches, partnerships, achievements, and community initiatives.
               </p>
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
                 <input

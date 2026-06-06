@@ -6,10 +6,17 @@ export default function PartnersSection() {
 
   return (
     <section className="py-20 bg-white" aria-label="Partners and associations">
-      <div className="container text-center">
-        <p className="text-xs text-[#43474e] uppercase tracking-[0.25em] font-semibold mb-12">
-          Partners &amp; Government Associations
-        </p>
+      <div className="container">
+        <div className="text-center mb-12">
+          <span className="text-xs text-[#3c5e98] font-bold uppercase tracking-[0.2em] mb-2 block">Partners & Associations</span>
+          <h2 className="text-3xl font-semibold text-[#1a1c1c] tracking-tight mb-3">Collaborating for Greater Impact</h2>
+          <p className="text-[#43474e] max-w-2xl mx-auto leading-relaxed">
+            Prayas Foundation believes that meaningful change is achieved through strong partnerships and collective action. We work closely with government agencies, educational institutions, industry partners, CSR organizations, training providers, and community stakeholders to maximize our impact and reach.
+          </p>
+          <p className="text-sm text-[#43474e] mt-3 max-w-xl mx-auto">
+            Together, we are creating opportunities that contribute to a more skilled, empowered, and inclusive society.
+          </p>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
           {partners.map((partner, i) => (
             <motion.div

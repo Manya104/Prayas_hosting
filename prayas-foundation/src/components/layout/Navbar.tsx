@@ -40,13 +40,14 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="text-xl font-bold text-[#00132c] tracking-tight flex items-center gap-2 flex-shrink-0"
+            className="flex items-center gap-2.5 flex-shrink-0"
             aria-label="Prayas Foundation — Home"
           >
-            <span className="w-7 h-7 rounded-sm bg-[#00132c] flex items-center justify-center flex-shrink-0">
-              <span className="text-[#f8bd2d] font-black text-sm leading-none">P</span>
-            </span>
-            Prayas Foundation
+            <img
+              src="/logo.png"
+              alt="Prayas Foundation"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -75,7 +76,7 @@ export default function Navbar() {
               to="/donate"
               className="hidden md:inline-flex items-center gap-2 bg-[#00132c] text-white px-5 py-2.5 rounded text-sm font-bold tracking-wider uppercase hover:bg-[#002850] transition-colors duration-200"
             >
-              Donate Now
+              Support Us
             </Link>
 
             {/* Hamburger */}
@@ -127,7 +128,7 @@ export default function Navbar() {
                   to="/donate"
                   className="flex-1 text-center bg-[#00132c] text-white px-4 py-3 rounded text-sm font-bold uppercase tracking-wider"
                 >
-                  Donate Now
+                  Support Us
                 </Link>
               </div>
             </nav>

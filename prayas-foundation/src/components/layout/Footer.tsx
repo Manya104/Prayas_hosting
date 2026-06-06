@@ -5,24 +5,23 @@ const quickLinks = [
   { label: 'About Us', path: '/about' },
   { label: 'Programs', path: '/programs' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Our Impact', path: '/impact' },
   { label: 'Our Story', path: '/story' },
-  { label: 'Impact', path: '/impact' },
 ];
 
 const programLinks = [
-  { label: 'Vocational Training', path: '/programs' },
-  { label: 'Digital Literacy', path: '/programs' },
-  { label: 'Women Empowerment', path: '/programs' },
-  { label: 'Rural Education', path: '/programs' },
+  { label: 'Skill Development', path: '/programs' },
+  { label: 'Government Projects', path: '/programs' },
   { label: 'CSR Initiatives', path: '/programs' },
+  { label: 'Vocational Education', path: '/programs' },
+  { label: 'Women Empowerment', path: '/programs' },
 ];
 
 const supportLinks = [
-  { label: 'Donate', path: '/donate' },
-  { label: 'Volunteer', path: '/volunteer' },
+  { label: 'Support Us', path: '/donate' },
+  { label: 'Join Us', path: '/volunteer' },
   { label: 'Gallery', path: '/gallery' },
   { label: 'Contact Us', path: '/contact' },
-  { label: 'Privacy Policy', path: '#' },
 ];
 
 export default function Footer() {
@@ -38,21 +37,17 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#2f3131] text-white" role="contentinfo">
-      {/* Main Footer Grid */}
       <div className="container py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
         {/* Brand */}
         <div className="lg:col-span-1">
-          <div className="flex items-center gap-2 mb-5">
-            <span className="w-8 h-8 rounded-sm bg-[#f8bd2d] flex items-center justify-center flex-shrink-0">
-              <span className="text-[#00132c] font-black text-base leading-none">P</span>
-            </span>
+          <div className="flex items-center gap-2.5 mb-5">
+            <img src="/logo.png" alt="Prayas Foundation" className="h-10 w-auto object-contain" />
             <span className="text-lg font-bold text-white">Prayas Foundation</span>
           </div>
           <p className="text-sm text-[#e3e2e2]/70 leading-relaxed mb-6">
-            Bridging aspiration and opportunity through dedicated skill development, community support, and institutional empowerment since 2010.
+            Empowering individuals and communities through skill development, vocational education, entrepreneurship promotion, and livelihood generation initiatives across India.
           </p>
-          {/* Social Links */}
           <div className="flex gap-3">
             {[
               { icon: 'language', label: 'Website' },
@@ -129,11 +124,9 @@ export default function Footer() {
             Contact
           </h3>
           <address className="not-italic text-sm text-[#e3e2e2]/70 space-y-1 mb-6">
-            <p>7th Floor, Prayas Bhavan</p>
-            <p>Sector 8, Dwarka</p>
-            <p>New Delhi — 110077</p>
-            <p className="mt-3 text-[#abc7ff]">contact@prayasfoundation.org</p>
-            <p>+91 11 2345 6789</p>
+            <p>Prayas Foundation</p>
+            <p className="mt-3 text-[#abc7ff]">director@prayas-foundation.org</p>
+            <p>+91 9893084430</p>
           </address>
 
           <h3 className="text-[#f8bd2d] font-bold text-xs uppercase tracking-[0.15em] mb-4">

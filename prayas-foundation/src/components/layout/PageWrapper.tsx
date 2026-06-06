@@ -27,8 +27,15 @@ export default function PageWrapper({ children, title, description }: PageWrappe
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', title);
 
-    // Scroll to top on navigation
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Scroll to hash target if present, otherwise scroll to top
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [location, title, description]);
 
   return (

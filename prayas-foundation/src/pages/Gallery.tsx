@@ -1,86 +1,85 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageWrapper from '../components/layout/PageWrapper';
-import { contentService } from '../services/contentService';
 
-const images = [
-  'photo-1529390079861-591de354faf5',
-  'photo-1488521787991-ed7bbaae773c',
-  'photo-1524178232363-1fb2b075b655',
-  'photo-1573497019940-1c28c88b4f3e',
-  'photo-1582213782179-e0d53f98f2ca',
-  'photo-1556761175-b413da4baf72',
-  'photo-1552664730-d307ca884978',
-  'photo-1524661135-423995f22d0b',
+const galleryImages = [
+  ...Array.from({ length: 39 }, (_, i) => ({
+    src: `/gallery/gallery-${String(i + 1).padStart(2, '0')}.jpeg`,
+    alt: `Prayas Foundation activity ${i + 1}`,
+  })),
+  { src: '/gallery/gallery-40.png', alt: 'Prayas Foundation activity 40' },
 ];
 
 export default function Gallery() {
-  const items = contentService.getGalleryItems();
-  const [filter, setFilter] = useState<string>('all');
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const categories = ['all', 'training', 'community', 'events', 'team'];
 
-  const filtered = filter === 'all' ? items : items.filter(i => i.category === filter);
+  const openLightbox = (index: number) => setLightbox(index);
+  const closeLightbox = () => setLightbox(null);
+  const goPrev = () => setLightbox(prev => (prev !== null && prev > 0 ? prev - 1 : prev));
+  const goNext = () => setLightbox(prev => (prev !== null && prev < galleryImages.length - 1 ? prev + 1 : prev));
 
   return (
     <PageWrapper
       title="Gallery | Prayas Foundation"
-      description="Visual archive of Prayas Foundation's work on the ground — training sessions, community events, and team activities across India."
+      description="Explore photographs and highlights from Prayas Foundation's programs, workshops, training sessions, community initiatives, CSR activities, and special events."
     >
       {/* Hero */}
       <section className="py-20 bg-[#f4f3f3]" aria-label="Gallery hero">
         <div className="container text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <span className="text-xs font-bold text-[#3c5e98] uppercase tracking-[0.2em] mb-4 block">Visual Archive</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#1a1c1c] leading-tight mb-5 tracking-tight">Work on the Ground</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-[#1a1c1c] leading-tight mb-5 tracking-tight">Moments of Learning, Growth, and Impact</h1>
             <p className="text-lg text-[#43474e] max-w-xl mx-auto leading-relaxed">
-              A glimpse into the lives we touch, the skills we build, and the communities we serve across India.
+              Explore photographs and highlights from our programs, workshops, training sessions, community initiatives, CSR activities, and special events.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Filter + Grid */}
-      <section className="py-16 bg-white" aria-label="Gallery grid">
+      {/* Gallery Categories Info */}
+      <section className="py-10 bg-white border-b border-[#c3c6d0]" aria-label="Gallery categories">
         <div className="container">
-          <div className="flex flex-wrap gap-3 mb-10 justify-center">
-            {categories.map(cat => (
-              <button key={cat} onClick={() => setFilter(cat)}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all capitalize ${
-                  filter === cat ? 'bg-[#00132c] text-white' : 'bg-[#f4f3f3] text-[#43474e] hover:bg-[#e8e8e8]'
-                }`}>
-                {cat === 'all' ? 'All Photos' : cat}
-              </button>
+          <div className="flex flex-wrap justify-center gap-4">
+            {[
+              'Training Programs', 'Workshops & Seminars', 'Government Projects', 'CSR Activities',
+              'Community Outreach Programs', 'Placement Drives', 'Awareness Campaigns', 'Awards & Recognition',
+            ].map((cat) => (
+              <span key={cat} className="text-xs bg-[#f4f3f3] text-[#43474e] px-3 py-1.5 font-semibold border border-[#c3c6d0]">
+                {cat}
+              </span>
             ))}
           </div>
+        </div>
+      </section>
 
-          <motion.div className="grid grid-cols-2 md:grid-cols-4 gap-3 auto-rows-[200px]" layout>
-            {filtered.map((item, i) => (
+      {/* Gallery Grid */}
+      <section className="py-16 bg-white" aria-label="Gallery grid">
+        <div className="container">
+          <div className="columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3">
+            {galleryImages.map((img, i) => (
               <motion.div
-                key={item.id}
-                layout
-                className={`relative group overflow-hidden border border-[#c3c6d0] cursor-pointer ${
-                  item.span === 'wide' ? 'col-span-2' : ''
-                } ${item.span === 'tall' ? 'row-span-2' : ''}`}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                onClick={() => setLightbox(i)}
+                key={img.src}
+                className="relative group overflow-hidden border border-[#c3c6d0] cursor-pointer break-inside-avoid"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: (i % 8) * 0.05 }}
+                onClick={() => openLightbox(i)}
                 role="button"
-                aria-label={`View: ${item.caption}`}
+                tabIndex={0}
+                aria-label={`View photo ${i + 1}`}
+                onKeyDown={(e) => e.key === 'Enter' && openLightbox(i)}
               >
                 <img
-                  src={`https://images.unsplash.com/${images[i % images.length]}?w=600&q=80`}
-                  alt={item.alt}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
                 />
-                <div className="absolute inset-0 bg-[#00132c]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <span className="text-white text-xs font-semibold bg-[#00132c]/75 px-2 py-1">{item.caption}</span>
-                </div>
+                <div className="absolute inset-0 bg-[#00132c]/0 group-hover:bg-[#00132c]/20 transition-colors duration-300" />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -92,25 +91,51 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
+            onClick={closeLightbox}
           >
             <button
-              className="absolute top-4 right-4 text-white w-10 h-10 flex items-center justify-center border border-white/30 hover:bg-white/10"
+              className="absolute top-4 right-4 text-white w-10 h-10 flex items-center justify-center border border-white/30 hover:bg-white/10 z-10"
               aria-label="Close lightbox"
+              onClick={closeLightbox}
             >
               <span className="material-symbols-outlined">close</span>
             </button>
+
+            {lightbox > 0 && (
+              <button
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 flex items-center justify-center border border-white/30 hover:bg-white/10 z-10"
+                aria-label="Previous photo"
+                onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              >
+                <span className="material-symbols-outlined">chevron_left</span>
+              </button>
+            )}
+
+            {lightbox < galleryImages.length - 1 && (
+              <button
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 flex items-center justify-center border border-white/30 hover:bg-white/10 z-10"
+                aria-label="Next photo"
+                onClick={(e) => { e.stopPropagation(); goNext(); }}
+              >
+                <span className="material-symbols-outlined">chevron_right</span>
+              </button>
+            )}
+
             <motion.img
-              src={`https://images.unsplash.com/${images[lightbox % images.length]}?w=1200&q=90`}
-              alt={filtered[lightbox]?.alt || ''}
-              className="max-h-[80vh] max-w-full object-contain"
+              key={lightbox}
+              src={galleryImages[lightbox].src}
+              alt={galleryImages[lightbox].alt}
+              className="max-h-[85vh] max-w-[90vw] object-contain"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={e => e.stopPropagation()}
             />
+
             <div className="absolute bottom-6 left-0 right-0 text-center">
-              <span className="text-white/80 text-sm bg-black/50 px-4 py-2">{filtered[lightbox]?.caption}</span>
+              <span className="text-white/80 text-sm bg-black/50 px-4 py-2">
+                {lightbox + 1} / {galleryImages.length}
+              </span>
             </div>
           </motion.div>
         )}
